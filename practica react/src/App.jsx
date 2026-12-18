@@ -2,6 +2,7 @@
 import Saludo from './Saludo';
 import { TarjetaUsuario, Video } from './Componentes';
 import MyButton from './otracosa';
+import { Person,Cliente } from './Persona';
 
 function App() {
     return (
@@ -28,6 +29,7 @@ function App() {
                 description: "Mi primer video en React"
             }} />
             <MyButton/>
+            <Cliente/>
 
         </div>
     );

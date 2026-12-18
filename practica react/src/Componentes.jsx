@@ -7,6 +7,7 @@ export function TarjetaUsuario({nombre,profesion, descripcion }) {
             <h2>{profesion}</h2>
             <h3>{descripcion}</h3>
         </div>
+        
     );
 }
 

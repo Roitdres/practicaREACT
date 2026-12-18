@@ -1,3 +1,4 @@
+import { useState } from 'react';
 /*  export default function TodoList() {
   const name = 'Lazy Y. Aslan';
   return (
@@ -61,44 +62,17 @@ export default function TodoList() {
   );
 }*/
 
-import { getImageUrl } from './utils';
+const people = [
+  'Creola Katherine Johnson: matemática',
+  'Mario José Molina-Pasquel Henríquez: químico',
+  'Mohammad Abdus Salam: físico',
+  'Percy Lavon Julian: químico',
+  'Subrahmanyan Chandrasekhar: astrofísico'
+];
 
-function Avatar({ person, size }) {
-  return (
-    <img
-      className="avatar"
-      src={getImageUrl(person)}
-      alt={person.name}
-      width={size}
-      height={size}
-    />
+export default function List() {
+  const listItems = people.map(person =>
+    <li>{person}</li>
   );
-}
-
-export default function Profile() {
-  return (
-    <div>
-      <Avatar
-        size={100}
-        person={{ 
-          name: 'Katsuko Saruhashi', 
-          imageId: 'YfeOqp2'
-        }}
-      />
-      <Avatar
-        size={80}
-        person={{
-          name: 'Aklilu Lemma', 
-          imageId: 'OKS67lh'
-        }}
-      />
-      <Avatar
-        size={50}
-        person={{ 
-          name: 'Lin Lanying',
-          imageId: '1bX5QH6'
-        }}
-      />
-    </div>
-  );
+  return <ul>{listItems}</ul>;
 }
