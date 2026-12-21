@@ -1,4 +1,41 @@
 import { useState } from 'react';
+import Perfil from './Perfil';
+import UserList from './listar';
+import { TemaContext } from './TemaContext';
+import BuscarPokemon from './EjemploPokemon/BuscadorPokemon';
+import {PokemonContext} from './EjemploPokemon/PokemonContext';
+
+
+
+function App2() {
+
+  //const [tema, setTema] = useState('oscuro');
+ const [favorito, setFavorito] = useState('');
+  
+
+return(
+  <>
+  
+   {/* <Perfil />
+   <UserList /> */}
+   <PokemonContext.Provider value={{ favorito, setFavorito }}> 
+    <h2>Favorito actual: {favorito || 'Ninguno'}</h2>
+    <BuscarPokemon />
+   </PokemonContext.Provider>
+
+
+  
+
+  </>
+
+  
+    
+  
+);
+}
+export default App2;
+
+
 /*  export default function TodoList() {
   const name = 'Lazy Y. Aslan';
   return (
@@ -62,17 +99,18 @@ export default function TodoList() {
   );
 }*/
 
-const people = [
-  'Creola Katherine Johnson: matemática',
-  'Mario José Molina-Pasquel Henríquez: químico',
-  'Mohammad Abdus Salam: físico',
-  'Percy Lavon Julian: químico',
-  'Subrahmanyan Chandrasekhar: astrofísico'
-];
+// const people = [
+//   'Creola Katherine Johnson: matemática',
+//   'Mario José Molina-Pasquel Henríquez: químico',
+//   'Mohammad Abdus Salam: físico',
+//   'Percy Lavon Julian: químico',
+//   'Subrahmanyan Chandrasekhar: astrofísico'
+// ];
 
-export default function List() {
-  const listItems = people.map(person =>
-    <li>{person}</li>
-  );
-  return <ul>{listItems}</ul>;
-}
+// export default function List() {
+//   const listItems = people.map(person =>
+//     <li>{person}</li>
+//   );
+//   return <ul>{listItems}</ul>;
+// }
+
