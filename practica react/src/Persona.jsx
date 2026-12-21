@@ -1,3 +1,11 @@
+import {CSSPropertis} from "react";
+
+const miStyle: CSSProperties = {
+    backgroundColor: "blue",
+    borderRadius:20,
+    padding: 20,
+    marginTop: 30,
+};
 export function Person({nombre ="Andres",apellido}){
    return(<div>
       <h1>{nombre}</h1>
@@ -10,6 +18,8 @@ export function Cliente({ Saldo}){
     <Person nombre="Antonio"/>
     <Person apellido="lopez"/>
     <h1></h1>
+
+    <p> style={miStyle} Hola como va mi ritmo </p>
     </div>
     );
 }

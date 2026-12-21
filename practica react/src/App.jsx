@@ -4,6 +4,7 @@ import { TarjetaUsuario, Video } from './Componentes';
 import MyButton from './otracosa';
 import { Person,Cliente } from './Persona';
 
+
 function App() {
     return (
         <div>
@@ -30,6 +31,10 @@ function App() {
             }} />
             <MyButton/>
             <Cliente/>
+            <>
+            <h1>     </h1>
+            </>
+
 
         </div>
     );
