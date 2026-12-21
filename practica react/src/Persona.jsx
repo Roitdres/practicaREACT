@@ -16,12 +16,12 @@ export function Person({ nombre = "Andres", apellido }) {
 
 export function Cliente({ Saldo }) {
     return (
-        <div>
+        <div className="header">
             <Person nombre="Antonio" />
             <Person apellido="lopez" />
-            <h1>Saldo: {Saldo}</h1>
+            <h1 className="cliente-mensaje" >Saldo: {Saldo}</h1>
 
-            <p style={miStyle}>Hola como va mi ritmo</p>
+            <p style={miStyle}>Oye como va mi ritmo</p>
         </div>
     );
 }

@@ -136,6 +136,18 @@
     }
   }
 
+  .cliente-mensaje{
+    background: blue;
+    /*border-radius: $radio;*/
+    padding:20p;
+    margin-top: 30;
+  }
+
+  .header {
+  background-color: #282c34;
+  padding: 20px;
+  color: white;
+}
   @media (max-width: 1024px) {
     margin-top: 20px;
     flex-wrap: wrap;

@@ -3,11 +3,15 @@ import Saludo from './Saludo';
 import { TarjetaUsuario, Video } from './Componentes';
 import MyButton from './otracosa';
 import { Person,Cliente } from './Persona';
+import './App.css';
 
 
 function App() {
     return (
-        <div>
+
+       <>
+       
+       <div id ="center">
             <h1>Mi primera aplicación React</h1>
             <h1>Bienvenido a mi aplicación</h1>
 
@@ -37,6 +41,15 @@ function App() {
 
 
         </div>
+                <div className="ticks">
+                  Hola
+                </div>
+        <section id="spacer"> Lazy</section>
+       
+       
+       </>
+
+        
     );
 }
 
