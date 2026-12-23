@@ -1,0 +1,121 @@
+/* ===== General ===== */
+* { box-sizing: border-box; }
+body { 
+     margin: 0; 
+     font-family: Arial, sans-serif;
+      color: #222; 
+      background: #fff;
+      }
+.app { 
+     min-height: 100vh;
+      background: #f4f4f4; 
+     }
+main { 
+     max-width: 1000px; 
+     margin: 0 auto; 
+     padding: 24px; 
+}
+h1 { 
+     font-size: 17px;
+      margin-top: 0;
+      }
+
+/* ===== Encabezado ===== */
+.encabezado { 
+     display: flex; 
+     justify-content: 
+     space-between; 
+     padding: 12px 16px;
+      background: #1f4e79;
+       color: #fff; 
+     }
+
+/* ===== Campos y botones ===== */
+input { 
+     width: 100%; 
+     padding: 8px; 
+     border: 1px solid #bbb; 
+     border-radius: 4px; 
+}
+button {
+      padding: 8px 12px;
+       border: 0; 
+       border-radius: 4px;
+        background: #1f4e79; 
+        color: #fff;
+         cursor: pointer; 
+     }
+button:disabled { 
+     opacity: 0.5; 
+     cursor: default;
+ }
+button.peligro { 
+     background: #b3261e;
+    }
+button.secundario { 
+     background: #757575; 
+}
+
+/* ===== Formulario ===== */
+.campo { 
+     display: block; 
+     margin-bottom: 12px; 
+}
+.campo input { 
+     display: block;
+      margin-top: 4px;
+      }
+.error { 
+     color: #b3261e;
+ }
+input[aria-invalid="true"] { border-color: #b3261e; }
+
+/* ===== Lista de productos ===== */
+.barra {
+      display: flex; 
+      gap: 8px;
+      }
+.barra button { white-space: nowrap; }
+ul { 
+     list-style: none; 
+     padding: 0; 
+   }
+.tarjeta { 
+     margin-bottom: 10px; 
+     padding: 12px; 
+     background: #fff;
+      border: 1px solid #ddd; 
+      border-radius: 6px;
+      }
+.fila { 
+     display: flex; 
+     justify-content: space-between;
+      align-items: center;
+       margin-bottom: 8px;
+      }
+.agotado { 
+     color: #b3261e;
+      font-weight: bold; 
+     }
+
+/* ===== Grupo de botones ===== */
+.acciones {
+      display: flex; 
+      gap: 6px; 
+     }
+.derecha { justify-content: flex-end; }
+
+/* Formularios sin estirarse demasiado */
+form { 
+     max-width: 500px; 
+     margin: 0 auto; 
+}
+h1 { text-align: center; }
+
+/* Productos en varias columnas si hay espacio */
+ul { 
+     display: grid; 
+     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+     gap: 12px; 
+    }
+.tarjeta { margin-bottom: 0; }

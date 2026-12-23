@@ -1,65 +1,34 @@
+import { useState } from 'react'
+import { useUsuario } from './context/useUsuario'
+import Encabezado from './components/Encabezado'
+import Bienvenida from './pages/Bienvenida'
+import ListaProductos from './pages/ListaProductos'
+import NuevoProducto from './pages/NuevoProducto'
+import EditarProducto from './pages/EditarProducto'
 
-import Saludo from './Saludo';
-import { TarjetaUsuario, Video } from './Componentes';
-import MyButton from './otracosa';
-import { Person,Cliente } from './Persona';
-import './App.css';
+export default function App() {
+  const { nombre } = useUsuario()
+  // Navegación simple: qué pantalla se muestra
+  const [pantalla, setPantalla] = useState({ tipo: 'lista' })
+  const irALista = () => setPantalla({ tipo: 'lista' })
 
-
-function App() {
-    return (
-
-       <>
-       
-       <div id ="center">
-            <h1>Mi primera aplicación React</h1>
-            <h1>Bienvenido a mi aplicación</h1>
-
-            <Saludo />
-
-            <TarjetaUsuario
-                nombre="Roitman"
-                profesion="Desarrollo"
-                descripcion="Backend"
-            />
-
-            <TarjetaUsuario
-                nombre="Andres"
-                profesion="Data"
-                descripcion="SQL"
-            />
-                     <Video video={{
-                url: "https://www.youtube.com/",
-                title: "Aprendiendo React",
-                description: "Mi primer video en React"
-            }} />
-            <MyButton/>
-            <Cliente/>
-            <>
-            <h1>     </h1>
-            </>
-
-
-        </div>
-                <div className="ticks">
-                  Hola
-                </div>
-        <section id="spacer"> Lazy</section>
-       
-       
-       </>
-
-        
-    );
-}
-
-function Profile() {
   return (
-    <img
-      src="https://i.imgur.com/MK3eW3As.jpg"
-      alt="Katherine Johnson"
-    />
-  );
+    <div className="app">
+      <Encabezado />
+      <main>
+        {!nombre ? (
+          <Bienvenida />
+        ) : pantalla.tipo === 'nuevo' ? (
+          <NuevoProducto onVolver={irALista} />
+        ) : pantalla.tipo === 'editar' ? (
+          <EditarProducto id={pantalla.id} onVolver={irALista} />
+        ) : (
+          <ListaProductos
+            onNuevo={() => setPantalla({ tipo: 'nuevo' })}
+            onEditar={(id) => setPantalla({ tipo: 'editar', id })}
+          />
+        )}
+      </main>
+    </div>
+  )
 }
-
-export default App;

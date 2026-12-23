@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import Perfil from './Perfil';
-import UserList from './listar';
-import { TemaContext } from './TemaContext';
-import BuscarPokemon from './EjemploPokemon/BuscadorPokemon';
-import {PokemonContext} from './EjemploPokemon/PokemonContext';
+import Perfil from '../../Perfil';
+import UserList from '../../listar';
+import { TemaContext } from '../../TemaContext';
+import BuscarPokemon from './BuscadorPokemon';
+import {PokemonContext} from './PokemonContext';
 
 
 
