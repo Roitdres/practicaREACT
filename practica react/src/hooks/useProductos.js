@@ -8,7 +8,7 @@ export function useProductos(busqueda) {
   useEffect(() => {
     const control = new AbortController()
 
-    // Espera 300 ms después de la última tecla antes de llamar a la API
+   
     const espera = setTimeout(async () => {
       try {
         const productos = await listarProductos(filtro, control.signal)

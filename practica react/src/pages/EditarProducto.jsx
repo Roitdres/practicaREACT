@@ -17,7 +17,7 @@ export default function EditarProducto({ id, onVolver }) {
     return () => control.abort()
   }, [id])
 
-  // Se completa cuando conectes el endpoint de actualizar
+  // Pa cuando termine actualizar
   async function guardar() {
     throw new Error('Actualizar todavía no está conectado.')
   }

@@ -1,4 +1,4 @@
-// Reglas de la entidad Producto. Devuelve { campo: mensaje }
+
 export function validarProducto({ nombre, categoria, precio, stock }) {
   const errores = {}
   const largo = nombre.trim().length

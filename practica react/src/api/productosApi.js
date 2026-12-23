@@ -1,4 +1,4 @@
-// Único archivo que conoce las rutas del backend
+
 const URL_BASE = import.meta.env.VITE_API_URL
 
 async function pedir(url, opciones) {
@@ -12,7 +12,7 @@ async function pedir(url, opciones) {
 
   const datos = await respuesta.json().catch(() => null)
 
-  // fetch NO lanza error con 400, 404 o 500: hay que revisarlo
+
   if (!respuesta.ok) {
     const error = new Error(
       (datos?.errors ? 'Revisa los datos ingresados.' : null) ?? datos?.detail ?? datos?.title ??

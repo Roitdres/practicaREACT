@@ -19,7 +19,7 @@ export default function ProductoForm({ inicial = VACIO, onGuardar, onCancelar })
   const cambiar = (e) => setDatos({ ...datos, [e.target.name]: e.target.value })
 
   async function enviar(e) {
-    e.preventDefault() // evita que la página se recargue
+    e.preventDefault() 
     if (enviando) return
 
     const nuevosErrores = validarProducto(datos)
