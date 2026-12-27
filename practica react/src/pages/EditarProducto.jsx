@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import ProductoForm from '../components/ProductoForm'
-import { obtenerProducto } from '../api/productosApi'
+import { obtenerProducto, actualizarProducto } from '../api/productosApi'
 
 export default function EditarProducto({ id, onVolver }) {
   const [producto, setProducto] = useState(null)
@@ -18,10 +18,15 @@ export default function EditarProducto({ id, onVolver }) {
   }, [id])
 
   // Pa cuando termine actualizar
-  async function guardar() {
-    throw new Error('Actualizar todavía no está conectado.')
+  async function guardar(datos) {
+    try {
+      await actualizarProducto(id, datos)
+      onVolver()
+    } catch (e) {
+      if (e.status === 404) throw new Error('El producto ya no existe.', { cause: e })
+      throw e
+    }
   }
-
   if (error || !producto) {
     return (
       <>
@@ -37,6 +42,7 @@ export default function EditarProducto({ id, onVolver }) {
       <ProductoForm
         inicial={{
           nombre: producto.nombre.trim(),
+          categoriaId: String(producto.categoriaId),
           categoria: producto.categoria,
           precio: producto.precio.toFixed(2),
           stock: String(producto.stock),

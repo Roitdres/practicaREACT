@@ -1,4 +1,4 @@
-export default function ProductoCard({ producto, onEditar }) {
+export default function ProductoCard({ producto, onEditar, onEliminar }) {
   const { id, nombre, precio, stock } = producto
 
   return (
@@ -10,8 +10,8 @@ export default function ProductoCard({ producto, onEditar }) {
       <div className="fila">
         <span>${precio.toFixed(2)} · Stock: {stock}</span>
         <div className="acciones">
-          <button onClick={() => onEditar(id)}>Editar</button>
-          <button className="peligro" disabled title="Próximo paso">Eliminar</button>
+          <button onClick={() => onEditar(id)}>Ver</button>
+         <button className="peligro" onClick={() => onEliminar(producto)}>Eliminar</button>
         </div>
       </div>
     </li>

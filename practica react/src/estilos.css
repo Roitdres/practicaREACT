@@ -37,6 +37,12 @@ input {
      border: 1px solid #bbb; 
      border-radius: 4px; 
 }
+select { 
+     display: block; 
+     width: 100%; 
+     margin-top: 4px; 
+     padding: 8px;
+ }
 button {
       padding: 8px 12px;
        border: 0; 

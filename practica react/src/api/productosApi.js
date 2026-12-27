@@ -42,3 +42,15 @@ export function registrarProducto(producto) {
     body: JSON.stringify(producto),
   })
 }
+
+export function actualizarProducto(id, producto) {
+  return pedir(`${URL_BASE}/${id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(producto),
+  })
+}
+
+export function eliminarProducto(id) {
+  return pedir(`${URL_BASE}/${id}/eliminar`, { method: 'PUT' })
+}

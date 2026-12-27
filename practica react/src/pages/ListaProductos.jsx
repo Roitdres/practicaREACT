@@ -2,7 +2,7 @@ import { useState } from 'react'
 import ProductoCard from '../components/ProductoCard'
 import { useProductos } from '../hooks/useProductos'
 
-export default function ListaProductos({ onNuevo, onEditar }) {
+export default function ListaProductos({ onNuevo, onEditar, onEliminar }) {
   const [busqueda, setBusqueda] = useState('')
   const { productos, cargando, error } = useProductos(busqueda)
 
@@ -23,7 +23,7 @@ export default function ListaProductos({ onNuevo, onEditar }) {
       ) : (
         <ul>
           {productos.map((p) => (
-            <ProductoCard key={p.id} producto={p} onEditar={onEditar} />
+           <ProductoCard key={p.id} producto={p} onEditar={onEditar} onEliminar={onEliminar} />
           ))}
         </ul>
       )} 
