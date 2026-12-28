@@ -1,71 +1,60 @@
 import { useState } from 'react'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { productoValidar } from '.utils/productoValidarZOD'
 import CampoTexto from './CampoTexto'
-import { validarProducto } from '../utils/validarProducto'
+//import { validarProducto } from '../utils/validarProducto'
 import { CATEGORIAS } from '../utils/categorias'
 
 const VACIO = { nombre: '', categoriaId: '', precio: '', stock: '' }
-const CAMPOS = [
-  ['nombre', 'Nombre'],
-  ['categoriaId', 'Categoría'],
-  ['precio', 'Precio', 'decimal'],
-  ['stock', 'Stock', 'numeric'],
-]
+
 export default function ProductoForm({ inicial = VACIO, onGuardar, onCancelar }) {
-  const [datos, setDatos] = useState(inicial)
-  const [errores, setErrores] = useState({})
-  const [mensaje, setMensaje] = useState('')
-  const [enviando, setEnviando] = useState(false)
+   const {
+    register,
+    handleSubmit,
+    setError,
+    formState: { errors, isSubmitting },
+   } = useForm({ resolver: zodResolver(productoValidar), defaultValues: inicial })
 
-  const cambiar = (e) => setDatos({ ...datos, [e.target.name]: e.target.value })
 
-  async function enviar(e) {
-    e.preventDefault() 
-    if (enviando) return
+  async function enviar(producto) {
+     try {
+          await onGuardar(producto)
+     } catch (error){
+        setError({'root':(error.message)})
 
-    const nuevosErrores = validarProducto(datos)
-    setErrores(nuevosErrores)
-    setMensaje('')
-    if (Object.keys(nuevosErrores).length > 0) return
+        Object.entries(error.campos ?? {}).forEach(([campo,texto]) => {
+         const nombre = campo.charAt(0).toLowerCase() + campo.slice(1)
+         if(nombre in VACIO) setError (nombre,{message :textos[0]})
+        })
 
-    setEnviando(true)
-    try {
-      await onGuardar({
-        nombre: datos.nombre.trim(),
-        categoriaId: Number(datos.categoriaId),
-        precio: Number(datos.precio),
-        stock: Number(datos.stock),
-      })
-    } catch (error) {
-      // Los datos se conservan; solo mostramos el motivo
-      setMensaje(error.message)
-      const delServidor = Object.entries(error.campos ?? {}).map(
-        ([campo, textos]) => [campo.charAt(0).toLowerCase() + campo.slice(1), textos[0]],
-      )
-      setErrores(Object.fromEntries(delServidor))
-      setEnviando(false)
-    }
+     }
   }
 
+
   return (
-    <form onSubmit={enviar} noValidate>
-      {mensaje && <p className="error" role="alert">{mensaje}</p>}
-{CAMPOS.map(([name, etiqueta, inputMode]) =>
-  name === 'categoriaId' ? (
-    <label className="campo" key={name}>
-      {etiqueta}
-      <select name={name} value={datos.categoriaId} onChange={cambiar}>
-        <option value="">Selecciona…</option>
-        {CATEGORIAS.map((c) => (
-          <option key={c.id} value={c.id}>{c.nombre}</option>
-        ))}
-      </select>
-      {errores.categoriaId && <small className="error">{errores.categoriaId}</small>}
-    </label>
-      ) : (
-        <CampoTexto key={name} name={name} etiqueta={etiqueta} inputMode={inputMode}
-          value={datos[name]} error={errores[name]} onChange={cambiar} />
-      ),
-   )}
+    <form onSubmit={handleSubmit(enviar)} noValidate>
+      {errors.root && <p className="error" role="alert">{errors.root.message}</p>}
+       <CampoTexto etiqueta="Nombre"{...register('nombre')} errors={errors.nombre?.message}/>
+         <label className="campo">
+          Categoria
+           <select {...register('categoriaId')}>
+            <option value="">Selecciona…</option>
+                        {CATEGORIAS.map((c) => (
+            <option key={c.id} value={c.id}>{c.nombre}</option>
+              ))}   
+           </select>
+            {errores.categoriaId && <small className="error">{errores.categoriaId}</small>}
+
+         </label>
+       
+
+      <CampoTexto etiqueta="Precio" inputMode="decimal" {...register('precio')}
+        error={errors.precio?.message} />
+      <CampoTexto etiqueta="Stock" inputMode="numeric" {...register('stock')}
+        error={errors.stock?.message} />
+
+
       <div className="acciones derecha">
         <button type="button" className="secundario" onClick={onCancelar} disabled={enviando}>
           Cancelar
