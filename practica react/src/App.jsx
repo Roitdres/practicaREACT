@@ -19,6 +19,8 @@ export default function App() {
       <main>
         {!nombre ? (
           <Bienvenida />
+                  ) : pantalla.tipo === 'nuevo' ? (
+          <NuevoProducto onVolver={irALista} />
         ) : pantalla.tipo === 'editar' ? (
           <EditarProducto id={pantalla.id} onVolver={irALista} />
         ) : pantalla.tipo === 'eliminar' ? (

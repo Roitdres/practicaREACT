@@ -1,7 +1,7 @@
 
 const URL_BASE = import.meta.env.VITE_API_URL
 
-async function pedir(url, opciones) {
+export async function pedir(url, opciones) {
   let respuesta
   try {
     respuesta = await fetch(url, opciones)
