@@ -16,7 +16,7 @@ export default function ProductoForm({ inicial = VACIO, onGuardar, onCancelar })
     setError,
     formState: { errors, isSubmitting },
    } = useForm({ resolver: zodResolver(productoValidar), defaultValues: inicial })
-   const { categorias, cargando, error: errorCategorias, agregar } = useCategorias()
+   const { categorias, cargando, error: errorCategorias, /*agregar*/} = useCategorias()
 
   async function enviar(producto) {
      try {
@@ -48,7 +48,7 @@ export default function ProductoForm({ inicial = VACIO, onGuardar, onCancelar })
 
          </label>
        {errorCategorias && <p className="error">{errorCategorias}</p>}
-{/* <NuevaCategoria onAgregar={agregar} /> */}
+
 
       <CampoTexto etiqueta="Precio" inputMode="decimal" {...register('precio')}
         error={errors.precio?.message} />
