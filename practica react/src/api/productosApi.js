@@ -2,13 +2,22 @@
 const URL_BASE = import.meta.env.VITE_API_URL
 
 export async function pedir(url, opciones) {
-  let respuesta
-  try {
-    respuesta = await fetch(url, opciones)
+const token = sessionStorage.getItem('token')
+const headers = { ...opciones?.headers }
+if (token) headers.Authorization = `Bearer ${token}`
+
+let respuesta
+try {
+  respuesta = await fetch(url, { ...opciones, headers })
   } catch (error) {
     if (error.name === 'AbortError') throw error
     throw new Error('No se pudo conectar con el servidor.', { cause: error })
   }
+  
+   if (respuesta.status === 401 && token) {
+      sessionStorage.clear()
+      window.location.reload()
+    }
 
   const datos = await respuesta.json().catch(() => null)
 
